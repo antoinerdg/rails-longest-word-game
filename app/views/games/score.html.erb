@@ -1,0 +1,13 @@
+<div class="container mt-5">
+  <h1>Result</h1>
+
+  <p>
+    <% if @score %>
+      <strong>Congratulations!</strong> <%= @word %> is a valid English word!
+    <% else %>
+      <%= @message %>
+    <% end %>
+  </p>
+
+  <%= link_to "Play again", new_path %>
+</div>

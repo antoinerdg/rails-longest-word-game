@@ -1,0 +1,23 @@
+<div class="container mt-5">
+  <h1>New game</h1>
+
+  <div class="d-flex gap-2 my-4">
+    <% @letters.each do |letter| %>
+      <div class="d-flex align-items-center justify-content-center bg-primary text-white fs-4 fw-bold"
+           style="width: 70px; height: 70px; font-family: serif;">
+        <%= letter %>
+      </div>
+    <% end %>
+  </div>
+
+  <p>What is the longest word you can find?</p>
+
+  <form action="/score" method="POST" data-turbo="false">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <input type="hidden" name="letters" value="<%= @letters.join %>">
+    <div class="input-group">
+      <input type="text" name="word" class="form-control form-control-lg">
+      <input type="submit" value="Play" class="btn btn-outline-secondary">
+    </div>
+  </form>
+</div>
